@@ -1,0 +1,10 @@
+# secrets & local Cloudflare state — never commit
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
+
+# dependencies & build
+node_modules/
+dist/

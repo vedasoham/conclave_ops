@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Conclave Operations Dashboard: one Worker serves the screens (static assets from ./dist)
+  // and the API (/api/*), with a D1 database and a 5-minute cron (copies desk ticks to the sheet).
+  "name": "conclave-ops",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "conclave-ops",
+      // Replace with the id printed by:  npx wrangler d1 create conclave-ops
+      "database_id": "13caa716-51c0-4c1b-b0d8-fb98032d9156",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "SESSION_IDLE_HOURS": "12",
+    "SESSION_MAX_DAYS": "7",
+    "PASSWORD_ITERATIONS": "10000"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
